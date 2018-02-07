@@ -1,0 +1,55 @@
+### GRowdy wiki
+
+GRowdy is used to make grammars and parse trees based on your grammar.
+
+To start, every grammar has a name followed by a section for defining all the terminals in your language. The next section are the nonterminals and production rules
+```
+Rowdy
+<TERMINAL>
+// All your terminals go here
+<SPECIAL> => "* & -> =="; // Symbol groups and other special symbols
+<BEGIN>
+// NonTerminal definitions with their associated production rules
+```
+
+#### Defining Terminals
+Defining terminals is easy. You supply the grammar with a way to define what kind of terminal it is. The keywords for terminals are `id` and `constant`. `id` defines your terminal as IDs for the lexer to identify groups of characters that aren't keywords in your language. `constant` picks out numbers and strings. String have double quotes only.
+Other terminals that are keywords go to the right hand of the assignment. `MUL => "*";` defines MUL as being the symbol for multiplication. The left hand side of the definition is up to you. Special is just character groups that aren't numbers or letters and must be defined for the lexer to recognize them.
+```
+Rowdy
+<TERMINAL>
+ID => id;
+CONST => constant;
+BECOMES => "=";
+MUL => "*";
+AND => "&";
+<SPECIAL> => "* & -> ="; // Symbol groups and other special symbols
+```
+
+#### Defining NonTerminals and Production Rules
+After the begin keyword your nonterminals are defined on the left and the production rule for their expansion is on the right. The parenthesis is the list of terminals that will be used for their expansion. If you are on `PROGRAM` and the builder and the current token is an `ID` or a `CONST` then `STMT_LIST` will be used to expand `PROGRAM`.
+The `|` or symbol is just to visually separate groups of nonterminals and terminals. The star `*` means that there could be zero or one of these nonterminals. So the `STMT_LIST` can have an `ASSIGN_STMT` OR `EXPRESSION`. The star also tells the builder to trim off this nonterminal if it's not expanded. Otherwise there will be that nonterminal built out for that production rule.
+```
+<BEGIN>
+PROGRAM(ID CONST) => STMT_LIST;
+STMT_LIST(ID CONST) => ASSIGN_STMT* | EXPRESSION*;
+ASSIGN_STMT(ID) => ID BECOMES EXPRESSION;
+
+EXPRESSION(CONST) => // can't have empty rules
+```
+
+#### Building your grammar
+Once you've written your grammar you need to build a GRBuilder object which will be used later when you implement your language.
+To execute the build process run the following command
+```
+java -jar growdy.jar <path and name of your grammar> <the location to build to> <the java package the built files will go>
+
+// Concrete example
+java -jar growdy.jar ..\..\rowdy\RowdyGrammar ..\..\rowdy\src\rowdy\ "rowdy"
+```
+What this will do is build a folder called `lang` and inside will be everything you need to create your parse tree.
+The GR file will be the name of your grammar defined in your grammar, in this case `Rowdy` is the example here.
+`Rowdy.gr` This is a serialized object of GRBuilder containing all the data of your grammar. This will be used for GRowdy to build a parse tree.
+The second file is a java source file containing all the terminal and nonterminal constants for your project. These IDs make it easy to look up terminals and nonterminals for your parse tree.
+
+
