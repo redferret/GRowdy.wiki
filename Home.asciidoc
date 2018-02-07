@@ -52,4 +52,27 @@ The GR file will be the name of your grammar defined in your grammar, in this ca
 `Rowdy.gr` This is a serialized object of GRBuilder containing all the data of your grammar. This will be used for GRowdy to build a parse tree.
 The second file is a java source file containing all the terminal and nonterminal constants for your project. These IDs make it easy to look up terminals and nonterminals for your parse tree.
 
+Below is a code snippet to help you with loading your grammar.
 
+```Java
+GRBuilder grBuilder;
+try {
+  try (InputStream inputStream = Rowdy.class.getResourceAsStream("lang/Rowdy.gr"); 
+          ObjectInputStream in = new ObjectInputStream(inputStream)) {
+    grBuilder = (GRBuilder) in.readObject();
+  }
+  } catch (IOException | ClassNotFoundException i) {
+    throw new RuntimeException("There was a problem loading the Grammar: " + i.getLocalizedMessage());
+  }
+
+GRowdy growdy = GRowdy.getInstance(grBuilder);
+RowdyRunner rowdyProgram = new RowdyRunner();
+
+if (args.length > 0) {
+  String programFileName = args[0];
+
+  try {
+    growdy.buildFromSource(programFileName);
+    Node tree = growdy.getProgram(); // The built parse tree
+
+```
