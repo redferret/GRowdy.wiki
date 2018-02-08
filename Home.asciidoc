@@ -77,4 +77,4 @@ if (args.length > 0) {
 
 ```
 
-For more examples of building a grammar refer to (Rowdy)[https://github.com/redferret/rowdy], a language built using GRowdy
+For more examples of building a grammar refer to https://github.com/redferret/rowdy[Rowdy], a language built using GRowdy
