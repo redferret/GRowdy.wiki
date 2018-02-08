@@ -1,7 +1,7 @@
 ### GRowdy wiki
 
 GRowdy is used to make grammars and parse trees based on your grammar.
-GRowdy attempts to be an LL(k) predictive parser, however, to start it only uses one token to decide which production rule to use. This will change to be k number of tokens to make a choice on the production rule to use. This should exclude ambiguous grammars.
+GRowdy attempts to be an LL(k) predictive parser, however, to start it only uses one token to decide which production rule to use. If there is an ambiguous grammar found Growdy will throw an AmbiguousGrammarException. This will happen if two NonTerminals in a production rule contain the same token for expansion.
 To start, every grammar has a name followed by a section for defining all the terminals in your language. The next section are the nonterminals and production rules
 ```
 Rowdy
