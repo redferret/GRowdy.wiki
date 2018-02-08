@@ -76,3 +76,5 @@ if (args.length > 0) {
     Node tree = growdy.getProgram(); // The built parse tree
 
 ```
+
+For more examples of building a grammar refer to [Rowdy](https://github.com/redferret/rowdy), a language built using GRowdy
