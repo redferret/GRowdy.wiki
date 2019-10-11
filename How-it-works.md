@@ -39,4 +39,4 @@ This tree expansion continues until the `END` production rule is reached. Below 
 ```Java
 new ProductionRule(END, new int[]{})
 ```
-
+Growdy makes building these kinds of grammars easier by writting a source grammar which is fed into Growdy and builds a Grammar which will later be loaded into Growdy along with what ever source code the grammar accepts. Growdy will then produce a tree data structure based on the grammar (if the source code is within the language and no compile errors occur) called a parse tree or program tree.
